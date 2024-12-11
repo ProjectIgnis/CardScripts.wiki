@@ -230,10 +230,10 @@ Here, the script reveals `g1` to the opponent (`1-tp`) using `Duel.ConfirmCards`
 ```
 `Duel.BreakEffect` is used to separate parts of an effect so they're not treated as if they happened at the same time (the difference between the "then" and "and if you do" conjunctions). After calling that function, the script attempts to send `g2` to the hand using `Duel.SendtoHand`. It also makes sure that the search was successful by checking if `Duel.SendtoHand` returns a number greater than 0, and that the card in `g2` is now located in `LOCATION_HAND`. If it's successful, `g2` is confirmed to the opponent and `Duel.BreakEffect` is called again, before finally shuffling `g1` to the Deck.
 
-## Auxiliary Filters and Helpers
+### Auxiliary Filters and Helpers
 TBA
 
-## Other Insights
+### Other Insights
 TBA
 
 ## Appendix A: Some common functions that use filters
