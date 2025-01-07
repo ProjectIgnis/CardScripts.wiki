@@ -1,5 +1,5 @@
 
-Credits to senpaizuri3#9082 on Discord.
+The contents of this page were originally written by senpaizuri3#9082 on Discord.
 
 ### Q: How do archetypes work?
 
