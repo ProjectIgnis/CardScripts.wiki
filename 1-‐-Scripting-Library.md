@@ -2,7 +2,14 @@ Welcome to the Project Ignis Card Scripts wiki!
 
 Here you will find the functions available in the scripting library used in Edopro. This includes functions defined in the core but also functions defined in the various auxiliary files like the summoning procedures, utility.lua, proc_workaround.lua.
 
-The last update to this documentation was in: **13-Jun-2023**
+The following files also contain important defintions used throughout these functions and in the scripting library:
+
+- the [list of constants in Edopro](https://github.com/ProjectIgnis/CardScripts/blob/master/constant.lua)
+- the [list of archetype/setcode constants](https://github.com/ProjectIgnis/CardScripts/blob/master/archetype_setcode_constants.lua), that removes the need to use directly their hexadecimal values in scripts.
+- the [list of card ID constants](https://github.com/ProjectIgnis/CardScripts/blob/master/card_counter_constants.lua), for commonly used card names and counter names.
+
+The last update to this documentation was in **13-Jun-2024** and functions added and/or updated after that date might not be available here yet.
+
 
 ### Notes
 - "Method" and "function" are used as as synonymous in all pages.
