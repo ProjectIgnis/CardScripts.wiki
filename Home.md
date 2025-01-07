@@ -1,6 +1,6 @@
 Welcome to the **Project Ignis**'s CardScripts wiki!
 
-Here you will find the documentation to all the functions available in our scripting library used with Edopro. You will also find some tutorials and guides if you're interested in learning about card scripting, which will allow you to script and use your own custom cards.
+Here you will find the documentation to the functions available in our scripting library used with Edopro. You will also find some tutorials and guides if you're interested in learning about card scripting, which will allow you to script and use your own custom cards.
 
 For questions, feel free to contact me on Discord at #thenaim
 
@@ -15,11 +15,10 @@ For questions, feel free to contact me on Discord at #thenaim
 - For a **basic guide** on how to read a script, check out our [understanding a card script](https://github.com/ProjectIgnis/CardScripts/wiki/4-%E2%80%90-Understanding-a-card-script) page.
 
 - [This page](https://github.com/ProjectIgnis/CardScripts/wiki/5-%E2%80%90-Filter-Functions) explains what filter functions are and how to use them in your scripts
-
 - [This page](https://github.com/ProjectIgnis/CardScripts/wiki/6-%E2%80%90-How-archetypes-and-their-values-work) explains how archetypes work in the game.
-
 - [This page](https://github.com/ProjectIgnis/CardScripts/wiki/7-%E2%80%90-Counters) explains how counters work in the game.
-
-
 - [This page](https://github.com/ProjectIgnis/CardScripts/wiki/8-%E2%80%90-Skill-Documentation) lists the functions available for the implementation of Skills, which are slightly different from a regular card.
 - [This page](https://github.com/ProjectIgnis/CardScripts/wiki/9-%E2%80%90-Extra-Rules) lists the extra rules available in the game. WIP: activation cards are not listed yet
+
+
+ Check out the [Scrapi-book](https://projectignis.github.io/scrapi-book/) project, which will serve as a new, updated version of this wiki.
