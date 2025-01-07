@@ -1,3 +1,5 @@
+This is a work in progress and does not contain all the functions related to Skills yet.
+
 # Duel
 Skill are placed near the Field Zone unless said otherwise at the start of the duel (before the draw)
 Skills Don't use the Chain (Activation Circle appear next to the Skill if you can activate it)
