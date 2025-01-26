@@ -25,6 +25,8 @@ https://docs.google.com/spreadsheets/d/1rWQd16QdNQjMZ-aSAfK6d6JiZYVxQo-F_eU9ZptO
 # List of archetypes in edopro:
 This file has the [list of all the archetype constants](https://github.com/ProjectIgnis/CardScripts/blob/master/archetype_setcode_constants.lua) available in edopro.
 
+The table below is a list of archetypes (and their subarchetypes) used by official cards in edopro. Last update: **26-Jan-2025**
+
 | Name            | Hexadecimal value | Decimal | Scope   | Sub/super archetype | Note |
 |-----------------|-------------------|---------|---------|---------------------|------|
 | Ally of Justice | 0x1               |1        | TCG/OCG |                     |      |
