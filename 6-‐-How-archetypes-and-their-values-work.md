@@ -14,12 +14,21 @@ Credits: The Q/A content of this page was originally written by senpaizuri3#9082
 
 However, something additional to note is that Card.IsSetCard performs a binary AND operation for the sub-archetype digit, instead of an equal comparison. Therefore, `c:IsSetCard(0x3184)` will return **true** for a `0x7184` card, BUT `c:IsSetCard(0x7184)` will return **false** for a `0x3184` card. (Whether an intentional outcome or not is up to you.) This is done with Saber, X-Saber, and XX-Saber (`0xd`, `0x100d`, and `0x300d`, respectively) to give you an official example.
 
-
 #**WIP** (maybe remove this part):
-
 
 If you don't understand what this means and you just want the possible values that don't potentially create false positives, here is a spreadsheet with all of those combinations:
 https://docs.google.com/spreadsheets/d/1rWQd16QdNQjMZ-aSAfK6d6JiZYVxQo-F_eU9ZptOYmQ/preview?usp=sharing#gid=0
+
+
+## How to create your own archetype:
+1- Pick a value that is far enough from the official archetypes (see the list below) so there is no chance we eventually reach your value when we are adding new archetypes.
+
+2- Add that value to your card's database entry. On DataeditorX and Datacorn, they have a specific field for archetypes, but other editors will only have the original name of the field, which will be the **setcode** field in the **datas** table.
+
+3- **Optional**: If you want edopro to display the name of that archetype in the Card Info tab (in the Deck constructor area), you can add the name of your archetype to your `strings.conf` file in the format 
+```!setname value_of_the_archetype name_of_the_archetype```
+check the final lines in the `strings.conf` file that can be found in the `/edopro/config` directory for references.
+
 
 
 # List of archetypes in edopro:
@@ -41,13 +50,13 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |lswarm|0xa|10|TCG/OCG|0x100A - Steelswarm - 4106| |
 |Infernity|0xb|11|TCG/OCG| | |
 |Alien|0xc|12|TCG/OCG| | |
-|Saber|0xd|13|TCG/OCG|0x100d - X-Saber - 4109 (Subarchetype of ""X"")  <br> 0x300d (1+2) - XX-Saber - 12301  <br> 0x400d Elementsaber| |
+|Saber|0xd|13|TCG/OCG|0x100d - X-Saber - 4109 (Subarchetype of "X")  <br> 0x300d (1+2) - XX-Saber - 12301  <br> 0x400d Elementsaber| |
 |Watt|0xe|14|TCG/OCG| | |
 |Ojama|0xf|15|TCG/OCG| | |
 |Gusto|0x10|16|TCG/OCG| | |
 |Karakuri|0x11|17|TCG/OCG| | |
 |Frog|0x12|18|TCG/OCG| | |
-|Meklord|0x13|19|TCG/OCG|"0x3013 (1+2) - Meklord Emperor - 12307 <br> 0x6013 (2+4) - Meklord Army - 24595 <br> 0x9013 Meklord Astro| |
+|Meklord|0x13|19|TCG/OCG|0x3013 (1+2) - Meklord Emperor - 12307 <br> 0x6013 (2+4) - Meklord Army - 24595 <br> 0x9013 Meklord Astro - 36883| |
 |Allure Queen|0x14|20|TCG/OCG| | |
 |B.E.S.|0x15|21|TCG/OCG| | |
 |roid|0x16|22|TCG/OCG|0x1016 - Vehicroid - 4118  <br> 0x2016 - Speedroid - 8214| |
@@ -94,7 +103,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Majestic|0x3f|63|TCG/OCG| | |
 |Forbidden One|0x40|64|TCG/OCG| | |
 |LV|0x41|65|TCG/OCG||Sub of "V"|zzz
-|Nordic|0x42|66|TCG/OCG|0x3042 (1+2) - Nordic Ascendant - 12354 (Subarchetype of ""Sky"") <br> 0x5042 (1+4) - Nordic Relic - 20546 <br> 0x6042 (2+4) - Nordic Beast - 24642 <br> 0xa042 (2+8) - Nordic Alfar - 41026| |
+|Nordic|0x42|66|TCG/OCG|0x3042 (1+2) - Nordic Ascendant - 12354 (Subarchetype of "Sky") <br> 0x5042 (1+4) - Nordic Relic - 20546 <br> 0x6042 (2+4) - Nordic Beast - 24642 <br> 0xa042 (2+8) - Nordic Alfar - 41026| |
 |Junk|0x43|67|TCG/OCG| | |
 |The Agent|0x44|68|TCG/OCG| | |
 |Archfiend|0x45|69|TCG/OCG|0x1045 - Red Dragon Archfiend 4165 <br> (sub of Archfiend and Red (anime))| |
@@ -102,18 +111,18 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Polymerization|0x46|70|TCG/OCG| | |
 |Fusion Dragon|0x1046|4166|TCG/OCG| | |
 |Gem-|0x47|71|TCG/OCG|0x1047 - Gem-Knight - 4167 (Subarchetype of "Knight")| |
-|Number|0x48|72|TCG/OCG|0x1048 - Number C - 4168 (Subarchetype of ""C"") <br> 0x2048 - Number S - 8264 (A) (Use 420) <br> 0x5048 - Number C39 - 20552 <br> 0xd048 - Number C39:Utopia - 53320 (A) (Use 420)| |
+|Number|0x48|72|TCG/OCG|0x1048 - Number C - 4168 (Subarchetype of "C") <br> 0x2048 - Number S - 8264 (A) (Use 420) <br> 0x5048 - Number C39 - 20552 <br> 0xd048 - Number C39:Utopia - 53320 (A) (Use 420)| |
 |Skyblaster|0x49|73|TCG/OCG| | |
 |Timelord|0x4a|74| | | |
 |Aesir|0x4b|75|TCG/OCG| | |
 |Trap Hole|0x4c|76|TCG/OCG| | |
 |Beast's Battle|0x4d|77|TCG/OCG||Supported by Gladiator Beast Spartacus |
-|Evol|0x4e|78|TCG/OCG|0x304e - Evoltile <br> 0x604e - Evolsaur <br> 0x504e - Evolzaur"| |
+|Evol|0x4e|78|TCG/OCG|0x304e - Evoltile <br> 0x604e - Evolsaur <br> 0x504e - Evolzaur| |
 |Dark Lucius|0x4f|79|TCG/OCG| | |
 |/Assault Mode|0x104f|4175|TCG/OCG| | |
 |Venom|0x50|80|TCG/OCG|0x1050 - Starving Venom - 4176| |
 |Gadget|0x51|81|TCG/OCG| | |
-|Guardian|0x52|82|TCG/OCG|0x1052 - Gate Guardian <br> 0x2052 - Skull Guardian"| |
+|Guardian|0x52|82|TCG/OCG|0x1052 - Gate Guardian <br> 0x2052 - Skull Guardian| |
 |Constellar|0x53|83|TCG/OCG| | |
 |Gagaga|0x54|84|TCG/OCG| | |
 |Photon|0x55|85|TCG/OCG| | |
@@ -133,7 +142,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Reactor|0x63|99|TCG/OCG| | |
 |Harpie|0x64|100|TCG/OCG| | |
 |Infestation|0x65|101|TCG/OCG| | |
-|Warrior|0x66|102|TCG/OCG|0x1066 - Symphonic Warrior - 4198 <br> |0x2066 - Magnet Warrior - 8294| |
+|Warrior|0x66|102|TCG/OCG|0x1066 - Symphonic Warrior - 4198 <br> 0x2066 - Magnet Warrior - 8294| |
 |Koala|0x67|103|TCG| | |
 |Kangaroo|0x68|104|TCG| | |
 |Hieratic|0x69|105|TCG/OCG| | |
@@ -146,7 +155,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Chronomaly|0x70|112|TCG/OCG| | |
 |Madolche|0x71|113|TCG/OCG| | |
 |Geargia|0x72|114|TCG/OCG| | |
-|Xyz|0x73|115|TCG/OCG|0x1073 - CXyz - 4211 (Subarchetype of ""C"" and ""X"") <br> 0x2073 - Xyz Dragon - 8307 <br> 0x4073 - Armored Xyz| |
+|Xyz|0x73|115|TCG/OCG|0x1073 - CXyz - 4211 (Subarchetype of "C" and "X") <br> 0x2073 - Xyz Dragon - 8307 <br> 0x4073 - Armored Xyz| |
 |Mermail|0x74|116|TCG/OCG| | |
 |Abyss-|0x75|117|TCG/OCG| | |
 |Heraldic Beast|0x76|118|TCG/OCG||Sub of "Heraldic"|
@@ -169,7 +178,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Umbral Horror|0x87|135|TCG/OCG| | |
 |Bujin|0x88|136|TCG/OCG| | |
 |Hole|0x89|137|TCG/OCG| | |
-|Envy|0x8a|138|TCG/OCG|0x108a - Traptrix|Currently UNUSED|
+|Envy|0x8a|138| - |0x108a - Traptrix|Not used, only the subarchetype|
 |Malicevorous|0x8b|139|TCG/OCG| | |
 |Druid|0x8c|140|A||UNUSED archetype, no support, only 4 cards|
 |Ghostrick|0x8d|141|TCG/OCG| | |
@@ -186,7 +195,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Magician|0x98|152|TCG/OCG| | |
 |Odd-Eyes|0x99|153|TCG/OCG| | |
 |Superheavy Samurai|0x9a|154|TCG/OCG|0x109a - Superheavy Samuri Soul| |
-|Melodious|0x9b|155|TCG/OCG|0x109b - Melodious Maestra - 4251 <br> 0x209b - Melodious Songstress - 8347 (A) (Use 420)| |
+|Melodious|0x9b|155|TCG/OCG|0x109b - Melodious Maestra - 4251 <br> 0x209b - Melodious Songstress - 8347 (Anime, use c420)| |
 |tellarknight|0x9c|156|TCG/OCG|0x109c - Stellarknight - 4252|Sub of "Knight"|
 |Shaddoll|0x9d|157|TCG/OCG| | |
 |Yang Zing|0x9e|158|TCG/OCG| | |
@@ -236,7 +245,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Empowered Warrior|0xca|202|TCG/OCG| | |
 |Aether|0xcb|203|TCG/OCG| | |
 |Prediction Princess|0xcc|204|TCG/OCG| | |
-|Aqua|0xcd|205|TCG/OCG|0x10cd - Aquaactress - 4301 <br> 0x20cd - Aquarium - 8397| |
+|Aqua|0xcd|205| - |0x10cd - Aquaactress - 4301 <br> 0x20cd - Aquarium - 8397|Not used, only subarchetypes|
 |UNUSED|0xce|206| | | |
 |Chaos|0xcf|207|TCG/OCG|0x10cf - Black Luster Soldier - 4303| |
 |Majespecter|0xd0|208|TCG/OCG| | |
@@ -257,7 +266,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Amorphage|0xe0|224|TCG/OCG| | |
 |Metalfoes|0xe1|225|TCG/OCG| | |
 |Triamid|0xe2|226|TCG/OCG| | |
-|Cubic|0xe3|227|TCG/OCG|0x10e3 - Cubic Seed - 4323 (A) (Use 420)| |
+|Cubic|0xe3|227|TCG/OCG|0x10e3 - Cubic Seed - 4323 (Anime, requires c420)| |
 |Celtic Guard|0xe4|228|TCG/OCG| | |
 |Cipher|0xe5|229|TCG/OCG|0x10e5 - Cipher Dragon| |
 |Flower Cardian|0xe6|230|TCG/OCG| | |
@@ -269,8 +278,8 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Abyss|0xec|236|TCG/OCG|0x10ec - Abyss Actor - 4332 <br> 0x20ec - Abyss Script - 8428 <br> 0x40ec - Abyss Costume - 16620 (A)| |
 |Subterror|0xed|237|TCG/OCG|0x10ed - Subterror Behemoth| |
 |SPYRAL|0xee|238|TCG/OCG|0x10ee - SPYRAL Gear <br> 0x20ee - SPYRAL Mission| |
-|Darklord|0xef|239|TCG/OCG||Sub of "Angel"|
-|Windwitch|0xf0|240|TCG/OCG||Sub of "W"|
+|Darklord|0xef|239|TCG/OCG| |Sub of "Angel"|
+|Windwitch|0xf0|240|TCG/OCG| |Sub of "W"|
 |Zoodiac|0xf1|241|TCG/OCG| | |
 |Pendulum|0xf2|242|TCG/OCG|"0x10f2 - Pendulum Dragon - 4338
 |0x20f2 - Pendulumgraph - 8434"| |
@@ -375,7 +384,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Lil-la|0x154|340|TCG/OCG| | |
 |Evil Twin|0x155|341|TCG/OCG| | |
 |Live Twin|0x156|342|TCG/OCG| | |
-|Sun|0x157|343|TCG/OCG|0x1157 - Sunavalon 4439 <br> 0x2157 - Sunvine 8535 <br> 0x4157 - Sunseed 16727|NOT USED, only subarchetypes|
+|Sun|0x157|343| - |0x1157 - Sunavalon 4439 <br> 0x2157 - Sunvine 8535 <br> 0x4157 - Sunseed 16727|NOT USED, only subarchetypes|
 |Springans|0x158|344|TCG/OCG| | |
 |Myutant|0x159|345|TCG/OCG| | |
 |S-Force|0x15a|346|TCG/OCG| | |
@@ -393,7 +402,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Despia|0x166|358|TCG/OCG| | |
 |Magikey|0x167|359|TCG/OCG| | |
 |Gunkan|0x168|360|TCG/OCG| | |
-|UNUSED|0x169|361|TCG/OCG|0x1169 Mystical Beast of the forest - 4457 <br> 0x2169 Mystical Spirit of the forest - 8553|NOT USED, only subarchetypes|
+|UNUSED|0x169|361| - |0x1169 Mystical Beast of the forest - 4457 <br> 0x2169 Mystical Spirit of the forest - 8553|NOT USED, only subarchetypes|
 |Stealth Kragen|0x16a|362|TCG/OCG| | |
 |Numerounious|0x16b|363|TCG/OCG| | |
 |Number (Spell/Trap)|0x16c|364|TCG/OCG| | |
@@ -408,7 +417,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Dinomorphia|0x175|373|TCG/OCG| | |
 |Lady of Lament|0x176|374|TCG/OCG| | |
 |Seventh|0x177|375|TCG/OCG| | |
-|UNUSED|0x178|376|TCG/OCG|0x1178 -  Barian's <br> 0x2178 - Battleguard|NOT USED, superarchetype of Barian and Battleguard|
+|UNUSED|0x178|376|- |0x1178 -  Barian's <br> 0x2178 - Battleguard|NOT USED, superarchetype of Barian and Battleguard|
 |Kairyu-Shin|0x179|377|TCG/OCG| | |
 |Sea Stealth|0x17a|378|TCG/OCG| | |
 |Therion|0x17b|379|TCG/OCG| | |
@@ -422,7 +431,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Vernusylph|0x183|387|TCG/OCG| | |
 |Mokey Mokey|0x184|388|TCG/OCG| | |
 |Wingman|0x185|389|TCG/OCG| | |
-|Doodle|0x186|390|TCG/OCG| 0x1186 - Doodle Beast - 4486 <br> 0x2186 - Doodble Book - 8582 |NOT USED, only subarchetypes|
+|Doodle|0x186|390| - | 0x1186 - Doodle Beast - 4486 <br> 0x2186 - Doodble Book - 8582 |NOT USED, only subarchetypes|
 |G-Golem|0x187|391|TCG/OCG| | |
 |Rainbow Bridge|0x188|392|TCG/OCG| | |
 |Bystial|0x189|393|TCG/OCG| | |
@@ -447,6 +456,7 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Vaalmonica|0x19c|412|TCG/OCG| | |
 |Yubel|0x19d|413|TCG/OCG| | |
 |Voiceless Voice|0x19e|414|TCG/OCG| | |
+|White|0x19f|415| - | 0x119f - White Aura - 4511| NOT USED, only the subarchetype|
 |Toy|0x1a0|416|TCG/OCG| | |
 |Tenpai Dragon|0x1a1|417|TCG/OCG| | |
 |Sangen|0x1a2|418|TCG/OCG| | |
@@ -488,4 +498,3 @@ The table below is a list of archetypes (and their subarchetypes) used by offici
 |Patissciel|0x206|518|TCG/OCG| | |
 |Heart|0x207|519|TCG/OCG| | |
 |Tistina|0x208|520|TCG/OCG| | |
-|White Aura|0x119f|4511|TCG/OCG| | |
