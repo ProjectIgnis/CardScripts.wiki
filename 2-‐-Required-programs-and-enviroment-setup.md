@@ -71,11 +71,13 @@ The structure of the repository should be the following:
 /pics
 database_file.cdb
 strings.conf
+init.lua
 ```
 - `script` is a folder where the script files will be read from.
 - `pics` is where the pictures for the cards should be kept. If a field spell needs a picture to be used as background on the field when that card is played, a file with the same name as the picture used for the card should be added to `/pics/field`.
 - any number of database files are supported, but they must all be placed in the root of that repository
-- strings.conf is optional and should be used when you need to call custom strings that are not in your card's database. It is also used to display the names of custom archetypes in the Card Info area and also to show custom counter names.
+- `strings.conf` is an optional file and can be used when you need to call custom strings that are not in your card's database. It is also used to display the names of custom archetypes in the Card Info area and also to show custom counter names.
+- `init.lua` is also an optional file and can be used when you want to implement your own functions. This file will be loaded at the start of a duel.
 
 To connect the game to your repository, create a file named `user_configs.json` and place it in edopro's `config` folder. The file should be structured like this:
 
@@ -92,5 +94,5 @@ To connect the game to your repository, create a file named `user_configs.json` 
 	]
 }
 ```
-You can see an example [here](https://github.com/NaimSantos/Customs)
+You can see an example of a functional repository [here](https://github.com/NaimSantos/Customs)
 
