@@ -3,7 +3,6 @@ This is meant to be a very basic guide for beginners.
 This is currently incomplete. Last edit: **01-February-2026**
 
 
-
 In this tutorial you will learn:
 - how to create a database with your card's properties and where to keep it. **(Done)**
 - how to add a card's picture to the game. **(Done)**
@@ -34,6 +33,10 @@ For this exercise, we will add to the game both the database and script for the 
 #### Steps:
 1 - Open DataEditorX. If it is not in English, go to the menu that has an `H`, choose the second option, then select English. Then restart the game.
 
+<img width="639" height="209" alt="Captura de tela 2026-02-01 150318" src="https://github.com/user-attachments/assets/1070bd46-fbe6-412e-bd80-41455eca090b" />
+
+
+
 2 - Go to `File`, then to `New`.
 
 3 - Select your edopro folder, then select the `expansions` folder. This is where the file will be kept.
@@ -49,6 +52,9 @@ Now you have a new database file, which is empty because we did not add any card
 The bare minimum information the database needs to identify a card is:
 - its name. On DEX, that is added in the big box above the area for a card's picture.
 - its passcode/id. On DEX, that is added in the `Code` field.
+
+<img width="1088" height="767" alt="Captura de tela 2026-02-01 151240" src="https://github.com/user-attachments/assets/2f635431-b866-4260-8d66-e825c3e32649" />
+
 
 #### Steps:
 1 - Type the name of the card: Deskbot 002+
@@ -88,6 +94,9 @@ If this card is Summoned: You can add 1 "Deskbot" card from your Deck to your ha
 - Script texts: these are 16 slots for strings that every card can hold. They are called by your script when the card needs to show some text (for example, in a prompt with a Yes/No question, in the description of an effect, etc.). Let's leave them empty for now.
 
 5 - Press the modify button
+
+<img width="1125" height="781" alt="Captura de tela 2026-02-01 154012" src="https://github.com/user-attachments/assets/4bb66bfb-57d7-4e9f-a9f9-7248c59bac37" />
+
 
 Now that every detail has been added to the database, restart EDOPro. Once you do it, you'll see the card with all of its information correctly set in the Deck editor. 
 
