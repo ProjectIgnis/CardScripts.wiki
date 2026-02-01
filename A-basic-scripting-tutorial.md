@@ -14,13 +14,13 @@ In this tutorial you will learn:
 - how to create a continuous effect.  **(WIP)**
 - how to create an ignition effect.  **(WIP)**
 
-What programs you will need (read [this page](https://github.com/ProjectIgnis/CardScripts/wiki/2-%E2%80%90-Required-programs-and-enviroment-setup#programs-to-use) if you want to know about other options.) :
+What programs you will need (read [this page](https://github.com/ProjectIgnis/CardScripts/wiki/2-%E2%80%90-Required-programs-and-enviroment-setup#programs-to-use) if you want to know about other options) :
 - **Edopro**
 - a program to edit databases. Here we will use **DataEditorX**.
 - a program to edit scripts. Here we will use **Notepad++**.
 - the picture for your card (optional)
 
-For this exercise, we will add to the game both the database and script the following custom card:
+For this exercise, we will add to the game both the database and script for the following custom card:
 
 > Deskbot 002+
 
@@ -47,8 +47,8 @@ Now you have a new database file, which is empty because we did not add any card
 ## Adding a card to the database
 
 The bare minimum information the database needs to identify a card is:
-- its name
-- its passcode/id. On DEX, that is added in the `Code` field
+- its name. On DEX, that is added in the big box above the area for a card's picture.
+- its passcode/id. On DEX, that is added in the `Code` field.
 
 #### Steps:
 1 - Type the name of the card: Deskbot 002+
@@ -89,13 +89,13 @@ If this card is Summoned: You can add 1 "Deskbot" card from your Deck to your ha
 
 5 - Press the modify button
 
-Now that every detail has been added to the database, restart EDOPro. Once you do it, you'll should see the card with all of its information correctly set in the Deck editor. 
+Now that every detail has been added to the database, restart EDOPro. Once you do it, you'll see the card with all of its information correctly set in the Deck editor. 
 
-Note: You might need to check the "Alternate format" option in edopro because now you're card is (correctly) labeled as a custom.
+Note: You might need to check the "Alternate format" option in edopro because now your card is (correctly) labeled as a custom.
 
 #### Adding a picture
 
-Pictures are optional because they have no purpose other than being a graphical resource to help identify the card easily. They don't affect anything in the game.
+Pictures are optional because they have no purpose other than being a graphical resource to help identify the card more easily. They don't affect anything else in the game.
 
 #### Steps:
 1 - Create/download your picture. It must be either a PNG or JPEG file. Edopro only supports those types of pictures.
