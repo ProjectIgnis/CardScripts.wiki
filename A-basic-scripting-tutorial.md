@@ -25,7 +25,7 @@ For this exercise, we will add to the game both the database and script for the 
 
 > Machine/Earth/Tuner/Level 3/ATK 500/DEF 500
 
-> If this card is Summoned: You can add 1 "Deskbot" card from your Deck to your hand. All Machine-Type monsters you control gain 500 ATK and DEF, except this card. Once per turn: You can draw 1 card per each Machine monster you control.
+> If this card is Normal Summoned: You can add 1 "Deskbot" card from your Deck to your hand. All Machine-Type monsters you control gain 500 ATK and DEF, except this card. Once per turn: You can draw 1 card per each Machine monster you control.
 
 
 ## Creating the database
@@ -68,7 +68,7 @@ Note: we're using an 9-digits ID following the [guidelines here](https://github.
 
 The steps above are enough to have the card correctly set in the database, which means that once you restart edopro, you'll be able to find it in the Deck editor. Try it out! You should notice, though, that several details are missing. We will add them in the next step.
 
-#### Editing a card in the database
+### Editing a card in the database
 
 Let's learn how to modify a card's database entry.
 
@@ -89,7 +89,7 @@ Let's learn how to modify a card's database entry.
 - Card Type: this is an Effect monster, so check those two boxes. But it also also a Tuner, so you need that checked too.
 - OT: this field tells the game the 'availability' of the card. If it is an TCG exclusive card, an OCG exclusive, or a card available in both regions (TCG/OCG), but it also identifies unofficial cards, such as manga, anime, Video Game exclusives, cards from Rush or only from the Speed Duel format, etc. Since this is a custom card, we will choose "Custom".
 - Add the text for its effects too: ```
-If this card is Summoned: You can add 1 "Deskbot" card from your Deck to your hand. All Machine-Type monsters you control gain 500 ATK and DEF, except this card. Once per turn: You can draw 1 card per each Machine monster you control.```
+If this card is Normal Summoned: You can add 1 "Deskbot" card from your Deck to your hand. All Machine-Type monsters you control gain 500 ATK and DEF, except this card. Once per turn: You can draw 1 card per each Machine monster you control.```
 - Category: categories are used in edopro's Deck editor, as filter for your result in the `Effect` box. This is optional. Considering our card's text, we can select "Search", "Change ATK/DEF" and "Draw".
 - Script texts: these are 16 slots for strings that every card can hold. They are called by your script when the card needs to show some text (for example, in a prompt with a Yes/No question, in the description of an effect, etc.). Let's leave them empty for now.
 
@@ -102,7 +102,7 @@ Now that every detail has been added to the database, restart EDOPro. Once you d
 
 Note: You might need to check the "Alternate format" option in edopro because now your card is (correctly) labeled as a custom.
 
-#### Adding a picture
+### Adding a picture
 
 Pictures are optional because they have no purpose other than being a graphical resource to help identify the card more easily. They don't affect anything else in the game.
 
@@ -169,7 +169,99 @@ Having the function for the initial effect properly declared is enough for game 
 
 ### First effect
 
-Let's now start with the actual effect of our card. The first part is a trigger effect that reads as:
+Let's now start with the actual effect of our card. The first part of its text reads as:
 
-> If this card is Summoned: You can add 1 "Deskbot" card from your Deck to your hand
+> If this card is Normal Summoned: You can add 1 "Deskbot" card from your Deck to your hand.
 
+In yu-gi-oh, this is a Trigger Effect, which means that a certain **event** in required to "trigger" the effect. The event for this specific effect is its summon being successful. We have more than 70 events in edopro's scripting library, each one identifying when a specific action happens in case an effect needs to detect those actions. You can check [this page with a list of all events available](https://github.com/ProjectIgnis/CardScripts/blob/master/constant.lua#L632-L707).
+
+In the script, first we declare a new effect:
+```
+local e1=Effect.CreateEffect(c)
+```
+This calls the function `Effect.CreateEffect` with `c` as argument and stores its result (its return value) in a local variable that we called `e1` (here short for "effect 1" or "first effect). The argument `c` passed to this function is the "card that generates the effect" (check the documentation of the CreateEffect function) and here we are passing this card itself as argument, which means that the line above means that "this card (c) is creating this effect (e1)".
+
+Next we need to define the type of this effect. We do so this way:
+
+```
+local e1=Effect.CreateEffect(c)
+e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+```
+Effect.SetType is a function that defines the type of the effect (so the game knows later how to use it). Since e1 is our current effect, the line above is saying "we are setting the type of e1 to be a Optional Trigger Effect (EFFECT_TYPE_TRIGGER_O) that only cares about what happens to this card (EFFECT_TYPE_SINGLE)". If the effect was, instead "If a Machine monster is Summoned: You can add 1 "Deskbot" card from your Deck to your hand.", the we would need to replace EFFECT_TYPE_SINGLE by EFFECT_TYPE_FIELD, which indicates that the effect care about the event happening to other cards as well.
+
+For the event, we use EVENT_SUMMON_SUCCESS which is raised by the engine whenever a Normal Summon sucessfully happens (i.e. it is not negated). We do so using the function called SetCode:
+```
+local e1=Effect.CreateEffect(c)
+e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+e1:SetCode(EVENT_SUMMON_SUCCESS)
+```
+This is enough for the game to identify what triggers this effect/when it can be used. But it is not enough to tell it what the effect actually does. For that, we have 4 parts: the condition, the cost, the activation legality, the resolution. Costs and condition might not be necessary, depending on the effect, but activation legality check and resolution are.
+
+The engine will test, in order, condition, cost and activation legality. If they pass whatever they have to test (if they are "true"), then the game decides that the effect can be activated.
+
+Our effect has no condition, so we don't need to worry about that. A condition is something that must be fulfilled in order to activate the effect. An example of effect that would need a condition function would be "If this card is Normal Summoned **while you control no other cards**: You can add 1 "Deskbot" card from your Deck to your hand."
+
+Our effect has no cost, so we also don't need to worry about that. A cost is something that must be paid in order to activate the effect. An example of effect that would need a cost function would be "If this card is Normal Summoned: **You can pay 500 LP**; Add 1 "Deskbot" card from your Deck to your hand."
+
+The activation legality is done (for an activated effect like ours) via the SetTarget function. Here we must do 2 things: we need to tell the game what is required in order to **resolve** the effect and then we need to tell it what to do **when you activate the effect** (not when you are resolving it). This would include things like "Target 1 card", "declare 1 name", etc. First, let's add the activation legality with this code:
+
+```
+local e1=Effect.CreateEffect(c)
+e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+e1:SetCode(EVENT_SUMMON_SUCCESS)
+e1:SetTarget(s.target)
+```
+Here we have SetTarget calling a function named `s.target`, which we haven't declared it so, let's do it. Outside the initial effect, we add it like this:
+```
+function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+
+end
+```
+The signature of that function contains the parameters the game's engine will pass to it when that function is executed and you can learn more about each one of them in [this page](https://github.com/ProjectIgnis/CardScripts/wiki/3-%E2%80%90-Parameter-naming-convention). For now, let's just accept that they are e,tp,eg,ep,ev,re,r,rp,chk.
+
+We also need to add a function for the resolution so the game knows what to call when your effect is resolving. We do so with the SetOperation function, in the following way:
+
+```
+local e1=Effect.CreateEffect(c)
+e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+e1:SetCode(EVENT_SUMMON_SUCCESS)
+e1:SetTarget(s.target)
+e1:SetOperation(s.operation)
+```
+`s.operation` also needs to be declared outside the initial effect, and has a similar signature to the function from SetTarget. So we add:
+
+```
+function s.operation(e,tp,eg,ep,ev,re,r,rp)
+
+end
+```
+Last, we need to **register** to this card (c) this effect (e1) that we have declared. We do so by using the RegisterEffect function:
+```
+local e1=Effect.CreateEffect(c)
+e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+e1:SetCode(EVENT_SUMMON_SUCCESS)
+e1:SetTarget(s.target)
+e1:SetOperation(s.operation)
+c:RegisterEffect(e1)
+```
+So, for now, our full script will look like this:
+
+```lua
+local s,id=GetID()
+function s.initial_effect(c)
+	local e1=Effect.CreateEffect(c)
+	e1:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)
+	e1:SetCode(EVENT_SUMMON_SUCCESS)
+	e1:SetTarget(s.target)
+	e1:SetOperation(s.operation)
+	c:RegisterEffect(e1)
+end
+function s.target(e,tp,eg,ep,ev,re,r,rp,chk)
+
+end
+function s.operation(e,tp,eg,ep,ev,re,r,rp)
+
+end
+```
+
+In the next steps, we will add the actual body of the s.target and s.operation functions, so the game knows exactly what it must be done for this effect.
