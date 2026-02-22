@@ -1,6 +1,6 @@
 This is meant to be a very basic guide for beginners.
 
-This is currently incomplete. Last edit: **01-February-2026**
+This is currently incomplete. Last edit: **22-February-2026**
 
 
 In this tutorial you will learn:
@@ -8,10 +8,10 @@ In this tutorial you will learn:
 - how to add a card's picture to the game. **(Done)**
 - how to create and name a script file. **(Done)**
 - how to create a working script with its **initial effect**. **(Done)**
-- how to test a card.  **(WIP)**
-- how to create a trigger effect.  **(WIP)**
+- how to create a trigger effect.  **Done partially**
 - how to create a continuous effect.  **(WIP)**
 - how to create an ignition effect.  **(WIP)**
+- how to test a card.  **(WIP)**
 
 What programs you will need (read [this page](https://github.com/ProjectIgnis/CardScripts/wiki/2-%E2%80%90-Required-programs-and-enviroment-setup#programs-to-use) if you want to know about other options) :
 - **Edopro**
@@ -264,4 +264,4 @@ function s.operation(e,tp,eg,ep,ev,re,r,rp)
 end
 ```
 
-In the next steps, we will add the actual body of the s.target and s.operation functions, so the game knows exactly what it must be done for this effect.
+In the next steps, we will add the actual body of the s.target and s.operation functions, so the game knows exactly what must be done for this effect.
